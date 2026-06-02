@@ -5,6 +5,8 @@
   --color-cyan: #2fcadb;
   --color-cyan-soft: rgba(47, 202, 219, 0.6);
   --color-blue-soft: rgba(63, 176, 237, 0.34);
+  --color-accent: #ff4fd8;
+  --color-accent-soft: rgba(255, 79, 216, 0.18);
   --color-grid: rgba(119, 119, 119, 0.24);
   --color-muted: #b9c3cb;
   --color-panel: rgba(255, 255, 255, 0.052);
@@ -108,11 +110,7 @@ a {
   inset: 0;
   z-index: -2;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 42% 26%, rgba(63, 176, 237, 0.16), transparent 20rem),
-    radial-gradient(circle at 14% 76%, rgba(47, 202, 219, 0.09), transparent 22rem),
-    radial-gradient(circle at 78% 44%, rgba(63, 176, 237, 0.12), transparent 24rem),
-    var(--color-bg);
+  background: var(--color-bg);
 }
 
 .site-background::after {
@@ -148,6 +146,7 @@ a {
   opacity: 0.38;
   transform: translate3d(0, 0, 0);
   animation: glowDrift 15s ease-in-out infinite alternate;
+  display: none;
 }
 
 .glow-one {
@@ -158,6 +157,7 @@ a {
 .glow-two {
   right: 8%;
   bottom: 9%;
+  background: var(--color-accent-soft);
   animation-delay: -4s;
   animation-duration: 18s;
 }
@@ -165,59 +165,84 @@ a {
 .curve-field {
   position: absolute;
   z-index: 2;
-  width: clamp(420px, 64vw, 980px);
-  height: clamp(300px, 54vw, 820px);
-  opacity: 0.78;
+  width: clamp(460px, 68vw, 1040px);
+  height: clamp(340px, 58vw, 880px);
+  opacity: 0.84;
   filter: drop-shadow(0 0 18px rgba(63, 176, 237, 0.22));
-  background:
-    repeating-radial-gradient(
-      ellipse at 48% 54%,
-      transparent 0 14px,
-      rgba(63, 176, 237, 0.74) 15px 16px,
-      transparent 17px 32px
-    );
+  background: linear-gradient(135deg, rgba(63, 176, 237, 0.86), rgba(255, 79, 216, 0.52));
   border-radius: 48% 52% 42% 58% / 58% 38% 62% 42%;
+  -webkit-mask-image:
+    repeating-radial-gradient(
+      ellipse at 42% 58%,
+      transparent 0 11px,
+      #000 12px 17px,
+      transparent 18px 27px
+    ),
+    radial-gradient(ellipse at center, #000 38%, rgba(0, 0, 0, 0.74) 52%, transparent 74%);
+  -webkit-mask-composite: source-in;
   mask-image:
-    radial-gradient(ellipse at center, #000 38%, rgba(0, 0, 0, 0.74) 52%, transparent 74%),
-    linear-gradient(#000, #000);
-  animation: organicCurveDrift 24s ease-in-out infinite alternate;
+    repeating-radial-gradient(
+      ellipse at 42% 58%,
+      transparent 0 11px,
+      #000 12px 17px,
+      transparent 18px 27px
+    ),
+    radial-gradient(ellipse at center, #000 38%, rgba(0, 0, 0, 0.74) 52%, transparent 74%);
+  mask-composite: intersect;
+  animation: organicCurveDrift 16s ease-in-out infinite alternate;
 }
 
 .curve-top-left {
   top: -33%;
   left: -30%;
   --curve-rotation: -16deg;
+  --curve-rotation-end: -6deg;
   --curve-scale-x: 1.22;
   --curve-scale-y: 0.84;
-  --curve-scale-x-end: 1.28;
-  --curve-scale-y-end: 0.82;
+  --curve-scale-x-end: 1.34;
+  --curve-scale-y-end: 0.78;
+  --curve-drift-start-x: -3%;
+  --curve-drift-start-y: -2%;
+  --curve-drift-end-x: 3%;
+  --curve-drift-end-y: 2%;
 }
 
 .curve-bottom-left {
   left: -50%;
   bottom: -38%;
-  width: clamp(340px, 50vw, 720px);
-  height: clamp(420px, 62vw, 860px);
-  opacity: 0.62;
+  width: clamp(390px, 54vw, 780px);
+  height: clamp(460px, 66vw, 920px);
+  opacity: 0.68;
   animation-delay: -5s;
   --curve-rotation: 8deg;
+  --curve-rotation-end: 18deg;
   --curve-scale-x: 0.74;
   --curve-scale-y: 1.18;
-  --curve-scale-x-end: 0.78;
-  --curve-scale-y-end: 1.13;
+  --curve-scale-x-end: 0.84;
+  --curve-scale-y-end: 1.08;
+  --curve-drift-start-x: -2%;
+  --curve-drift-start-y: 2%;
+  --curve-drift-end-x: 3%;
+  --curve-drift-end-y: -2%;
 }
 
 .curve-right {
   right: -42%;
   bottom: -19%;
-  width: clamp(560px, 76vw, 1120px);
-  height: clamp(520px, 72vw, 980px);
+  width: clamp(620px, 80vw, 1180px);
+  height: clamp(560px, 76vw, 1040px);
   --curve-rotation: 18deg;
-  --curve-scale-x: 0.82;
-  --curve-scale-y: 1.28;
-  --curve-scale-x-end: 0.87;
-  --curve-scale-y-end: 1.22;
+  --curve-rotation-end: 26deg;
+  --curve-scale-x: 0.78;
+  --curve-scale-y: 1.34;
+  --curve-scale-x-end: 0.9;
+  --curve-scale-y-end: 1.18;
+  --curve-drift-start-x: -3%;
+  --curve-drift-start-y: -1%;
+  --curve-drift-end-x: 3%;
+  --curve-drift-end-y: 2%;
   animation-delay: -8s;
+  animation-duration: 18s;
 }
 
 .site-header {
@@ -460,6 +485,12 @@ h1 {
   background: rgba(255, 255, 255, 0.055);
 }
 
+.button-secondary:hover,
+.button-secondary:focus-visible {
+  border-color: rgba(255, 79, 216, 0.42);
+  box-shadow: 0 0 0 1px rgba(255, 79, 216, 0.1), 0 14px 42px rgba(255, 79, 216, 0.1);
+}
+
 .hero-visual {
   position: relative;
   display: grid;
@@ -596,7 +627,7 @@ h1 {
     background-size: 98% 103%;
     border-radius: 48% 52% 42% 58% / 58% 38% 62% 42%;
     transform:
-      translate3d(-1.5%, -1%, 0)
+      translate3d(var(--curve-drift-start-x, -1.5%), var(--curve-drift-start-y, -1%), 0)
       rotate(var(--curve-rotation))
       scaleX(var(--curve-scale-x))
       scaleY(var(--curve-scale-y));
@@ -606,8 +637,8 @@ h1 {
     background-size: 110% 96%;
     border-radius: 56% 44% 61% 39% / 43% 62% 38% 57%;
     transform:
-      translate3d(2%, 1.5%, 0)
-      rotate(calc(var(--curve-rotation) + 4deg))
+      translate3d(var(--curve-drift-end-x, 2%), var(--curve-drift-end-y, 1.5%), 0)
+      rotate(var(--curve-rotation-end, calc(var(--curve-rotation) + 4deg)))
       scaleX(var(--curve-scale-x-end, 1))
       scaleY(var(--curve-scale-y-end, 1));
   }
