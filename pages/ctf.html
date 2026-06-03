@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Agenda de CTFs do time bl4ck_1c3 da PUCPR com eventos do CTFtime."
+    />
+    <title>bl4ck_1c3 | CTF PUCPR</title>
+    <link rel="stylesheet" href="../styles/main.css?v=16" />
+  </head>
+  <body>
+    <div class="site-background" aria-hidden="true">
+      <span class="ambient-glow glow-one"></span>
+      <span class="ambient-glow glow-two"></span>
+      <span class="curve-field curve-top-left"></span>
+      <span class="curve-field curve-bottom-left"></span>
+      <span class="curve-field curve-right"></span>
+      <span class="grid-layer"></span>
+    </div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand ctf-brand" href="/" aria-label="bl4ck_1c3 PUCPR">
+          <img src="../Assets/Logos/Logo CTF.svg" alt="" />
+          <span><strong>PUCPR.</strong>BL4CK_1C3</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span class="sr-only">Abrir menu</span>
+        </button>
+
+        <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+          <a href="/">Início</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="ctf-page">
+      <section class="ctf-hero section-shell">
+        <p class="eyebrow">Time CTF PUCPR</p>
+        <h1>Agenda de CTFs</h1>
+        <p>
+          Acompanhe competições próximas do CTFtime, organize estudos com a comunidade
+          da PUCPR e jogue desafios de web, pwn, crypto, forensics, reversing e misc.
+        </p>
+      </section>
+
+      <section class="ctf-layout section-shell" id="agenda">
+        <div class="calendar-panel">
+          <div class="calendar-header">
+            <button class="calendar-nav" type="button" data-calendar-prev aria-label="Mês anterior">&lt;</button>
+            <h2 data-calendar-title>Agenda</h2>
+            <button class="calendar-nav" type="button" data-calendar-next aria-label="Próximo mês">&gt;</button>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>D</span>
+            <span>S</span>
+            <span>T</span>
+            <span>Q</span>
+            <span>Q</span>
+            <span>S</span>
+            <span>S</span>
+          </div>
+
+          <div class="calendar-grid" data-calendar-grid aria-label="Calendário de CTFs"></div>
+        </div>
+
+        <div class="events-panel">
+          <div class="events-heading">
+            <p class="eyebrow">CTFtime</p>
+            <h2 data-events-title>Próximos CTFs</h2>
+            <p data-events-status>Carregando eventos do CTFtime...</p>
+          </div>
+
+          <div class="event-list" data-event-list></div>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <article class="team-card" id="time">
+          <img class="team-card-mascot" src="../Assets/Mascote/Mascote CTF.svg" alt="" />
+          <div>
+            <p class="eyebrow">Jogue com a gente</p>
+            <h3>Entre no bl4ck_1c3</h3>
+            <p>
+              Time de CTF da PUCPR, com participação majoritária do Centro Acadêmico de
+              Cibersegurança. Participe dos treinos, monte squads para competições e
+              compartilhe writeups com estudantes que também querem evoluir em segurança.
+            </p>
+          </div>
+          <a class="button button-primary" href="https://discord.gg/eTYafgJ3W" target="_blank" rel="noreferrer" data-text="Entrar no Discord">
+            Entrar no Discord
+          </a>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <img
+          class="footer-mark"
+          src="../Assets/Logos/Centro Academico de Cibersegurança com Mascote.png"
+          alt="Centro Acadêmico de Cibersegurança com mascote"
+        />
+        <div class="footer-contact">
+          <span>Contato</span>
+          <a href="mailto:contato@cacs-pucpr.dev">contato@cacs-pucpr.dev</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="crt-overlay" aria-hidden="true"></div>
+    <script src="../scripts/main.js?v=2"></script>
+    <script src="../scripts/ctf.js?v=16"></script>
+  </body>
+</html>
