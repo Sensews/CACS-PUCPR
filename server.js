@@ -19,6 +19,7 @@ const mimeTypes = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".pdf": "application/pdf",
   ".png": "image/png",
   ".svg": "image/svg+xml",
 };
@@ -57,6 +58,7 @@ function serveStatic(request, response) {
     "/": "/pages/index.html",
     "/index.html": "/pages/index.html",
     "/ctf.html": "/pages/ctf.html",
+    "/matriz.html": "/pages/matriz.html",
   };
   const pathname = pageAliases[requestUrl.pathname] || requestUrl.pathname;
   const filePath = path.normalize(path.join(root, decodeURIComponent(pathname)));
