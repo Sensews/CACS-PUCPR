@@ -1056,6 +1056,268 @@ h1 {
   white-space: nowrap;
 }
 
+.matrix-page {
+  padding-bottom: 64px;
+}
+
+.matrix-hero {
+  padding: clamp(34px, 5vw, 72px) 0 clamp(24px, 4vw, 42px);
+  text-align: center;
+}
+
+.matrix-hero h1 {
+  max-width: 920px;
+  margin: 0 auto;
+  color: var(--color-white);
+  font-size: clamp(3rem, 7vw, 6.8rem);
+  line-height: 0.92;
+}
+
+.matrix-hero p:not(.eyebrow) {
+  width: min(100%, 820px);
+  margin: 18px auto 0;
+  color: var(--color-muted);
+  font-size: clamp(0.98rem, 1.5vw, 1.18rem);
+}
+
+.matrix-control-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.matrix-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.matrix-tab {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(119, 119, 119, 0.34);
+  border-radius: var(--radius-md);
+  color: var(--color-muted);
+  background: rgba(255, 255, 255, 0.045);
+  padding: 0 16px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.matrix-tab strong {
+  color: #071116;
+  border-radius: 999px;
+  background: var(--color-mint);
+  padding: 3px 8px;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.matrix-tab.is-active,
+.matrix-tab:hover,
+.matrix-tab:focus-visible {
+  color: var(--color-white);
+  border-color: rgba(63, 176, 237, 0.52);
+  outline: none;
+}
+
+.matrix-summary {
+  margin-bottom: 22px;
+}
+
+.matrix-summary-card,
+.period-card,
+.subject-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: var(--shadow-panel);
+}
+
+.matrix-summary-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 18px;
+}
+
+.matrix-summary-card h2 {
+  margin: 0;
+  color: var(--color-white);
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+.matrix-summary-card dl,
+.period-card header dl {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 10px;
+  margin: 0;
+}
+
+.matrix-summary-card dl div,
+.period-card header dl div {
+  min-width: 82px;
+  border-radius: var(--radius-md);
+  background: rgba(13, 18, 24, 0.48);
+  padding: 10px 12px;
+}
+
+.matrix-summary-card dt,
+.period-card dt {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.matrix-summary-card dd,
+.period-card dd {
+  margin: 4px 0 0;
+  color: var(--color-white);
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.matrix-layout {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.period-nav {
+  position: sticky;
+  top: calc(var(--header-height) + 18px);
+  display: grid;
+  gap: 8px;
+}
+
+.period-nav-link {
+  min-height: 52px;
+  display: grid;
+  align-content: center;
+  border: 1px solid rgba(119, 119, 119, 0.28);
+  border-radius: var(--radius-md);
+  color: var(--color-muted);
+  background: rgba(255, 255, 255, 0.045);
+  padding: 8px 10px;
+  text-decoration: none;
+}
+
+.period-nav-link span {
+  color: var(--color-white);
+  font-weight: 900;
+}
+
+.period-nav-link strong {
+  color: var(--color-mint);
+  font-size: 0.78rem;
+}
+
+.periods-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.period-card {
+  scroll-margin-top: calc(var(--header-height) + 18px);
+  padding: 18px;
+}
+
+.period-card header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: start;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(119, 119, 119, 0.34);
+}
+
+.period-card h2 {
+  margin: 0;
+  color: var(--color-white);
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+}
+
+.subjects-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.subject-card {
+  display: grid;
+  gap: 12px;
+  align-content: space-between;
+  min-height: 116px;
+  padding: 14px;
+  background: rgba(17, 26, 34, 0.72);
+  box-shadow: none;
+}
+
+.subject-title {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.subject-title span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: #071116;
+  background: var(--color-mint);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.subject-title h3 {
+  margin: 0;
+  color: var(--color-white);
+  font-size: 0.98rem;
+  line-height: 1.18;
+}
+
+.subject-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.subject-meta span {
+  min-width: 58px;
+  min-height: 30px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(119, 119, 119, 0.25);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0 10px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.subject-card p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
 @keyframes glowDrift {
   from {
     transform: translate3d(-3%, -2%, 0) scale(0.96);
@@ -1211,6 +1473,15 @@ h1 {
     width: 86px;
     max-height: 98px;
   }
+
+  .matrix-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .period-nav {
+    position: static;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 880px) {
@@ -1313,6 +1584,30 @@ h1 {
 
   .team-card-mascot {
     width: 72px;
+  }
+
+  .matrix-hero {
+    text-align: left;
+  }
+
+  .matrix-hero h1,
+  .matrix-hero p:not(.eyebrow) {
+    margin-left: 0;
+  }
+
+  .matrix-control-panel,
+  .matrix-summary-card,
+  .period-card header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .matrix-summary-card dl,
+  .period-card header dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .subjects-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1439,5 +1734,24 @@ h1 {
   .event-list {
     max-height: none;
     padding-right: 6px;
+  }
+
+  .period-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .matrix-tabs,
+  .matrix-control-panel .button {
+    width: 100%;
+  }
+
+  .matrix-tab {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .matrix-summary-card dl,
+  .period-card header dl {
+    gap: 8px;
   }
 }
