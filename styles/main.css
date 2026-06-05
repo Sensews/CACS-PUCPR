@@ -1243,7 +1243,18 @@ h1 {
 .period-card h2 {
   margin: 0;
   color: var(--color-white);
-  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.period-count {
+  margin: 12px 0 0;
+  color: var(--color-mint);
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .subjects-list {
