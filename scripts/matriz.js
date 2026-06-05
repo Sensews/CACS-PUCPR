@@ -56,7 +56,7 @@ function renderPeriodNav(matrix) {
     .map(
       (period) => `
         <a href="#periodo-${period.period}" class="period-nav-link">
-          <span>${period.period}º</span>
+          <span>${period.period}º Período</span>
           <strong>${period.total.hr || 0}h</strong>
         </a>
       `
@@ -94,8 +94,8 @@ function renderPeriods(matrix) {
         <section class="period-card" id="periodo-${period.period}">
           <header>
             <div>
-              <p class="eyebrow">${period.period}º período</p>
-              <h2>${period.subjects.length} disciplinas</h2>
+              <h2>${period.period}º período</h2>
+              <p class="period-count">${period.subjects.length} disciplinas</p>
             </div>
             <dl>
               <div><dt>Créditos</dt><dd>${formatValue(period.total.cred)}</dd></div>
