@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Loja do Centro Acadêmico de Cibersegurança da PUCPR com camisetas, casacos, itens do time de CTF, garrafas e adesivos."
+    />
+    <title>Loja | CACS PUCPR</title>
+    <link rel="stylesheet" href="../styles/main.css?v=25" />
+  </head>
+  <body>
+    <div class="site-background" aria-hidden="true">
+      <span class="ambient-glow glow-one"></span>
+      <span class="ambient-glow glow-two"></span>
+      <span class="curve-field curve-top-left"></span>
+      <span class="curve-field curve-bottom-left"></span>
+      <span class="curve-field curve-right"></span>
+      <span class="grid-layer"></span>
+    </div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="CACS PUCPR">
+          <img src="../Assets/Logos/Logo.svg" alt="" />
+          <span><strong>CA.</strong>CIBERSEGURANÇA</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span class="sr-only">Abrir menu</span>
+        </button>
+
+        <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+          <a href="index.html">Início</a>
+          <a href="matriz.html">Matriz</a>
+          <a href="ctf.html">CTF</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="store-page">
+      <section class="store-hero section-shell">
+        <p class="eyebrow">Catálogo do CA</p>
+        <h1>Loja CACS</h1>
+        <p>
+          Camisetas, casacos, peças do time bl4ck_1c3, garrafas e adesivos. A loja
+          funciona como cardápio: escolha o item e fale com o CA para combinar pedido,
+          disponibilidade e retirada.
+        </p>
+      </section>
+
+      <section class="section-shell store-toolbar">
+        <div class="store-filters" data-store-filters></div>
+        <a class="button button-primary" href="mailto:contato@cacs-pucpr.dev?subject=Pedido%20Loja%20CACS" data-text="Fazer pedido">
+          Fazer pedido
+        </a>
+      </section>
+
+      <section class="section-shell products-grid" data-products-grid aria-live="polite"></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <img
+          class="footer-mark"
+          src="../Assets/Logos/Centro Academico de Cibersegurança com Mascote.png"
+          alt="Centro Acadêmico de Cibersegurança com mascote"
+        />
+        <div class="footer-contact">
+          <span>Contato</span>
+          <a href="mailto:contato@cacs-pucpr.dev">contato@cacs-pucpr.dev</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" data-store-modal hidden>
+      <section class="store-modal" role="dialog" aria-modal="true" aria-labelledby="store-modal-title">
+        <button class="modal-close" type="button" data-close-store-modal aria-label="Fechar">×</button>
+        <div class="store-modal-grid">
+          <div class="store-modal-gallery">
+            <button class="store-modal-main-image" type="button" data-open-image-zoom aria-label="Abrir imagem ampliada">
+              <img data-store-modal-image src="../Assets/Logos/Logo.svg" alt="" />
+            </button>
+            <div class="store-modal-thumbs" data-store-modal-thumbs></div>
+          </div>
+          <div class="store-modal-info">
+            <p class="product-category" data-store-modal-category></p>
+            <h2 id="store-modal-title" data-store-modal-title></h2>
+            <p data-store-modal-description></p>
+            <div class="product-footer">
+              <strong data-store-modal-price></strong>
+              <span data-store-modal-status></span>
+            </div>
+            <a class="button button-primary" data-store-modal-order href="mailto:contato@cacs-pucpr.dev" data-text="Fazer pedido">Fazer pedido</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="image-zoom-backdrop" data-image-zoom-modal hidden>
+      <button class="image-zoom-close" type="button" data-close-image-zoom aria-label="Fechar">×</button>
+      <img data-image-zoom src="../Assets/Logos/Logo.svg" alt="" />
+    </div>
+
+    <div class="crt-overlay" aria-hidden="true"></div>
+    <script src="../scripts/main.js?v=2"></script>
+    <script type="module" src="../scripts/loja.js?v=3"></script>
+  </body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Admin | CACS PUCPR</title>
+    <link rel="stylesheet" href="../styles/main.css?v=25" />
+  </head>
+  <body>
+    <div class="site-background" aria-hidden="true">
+      <span class="ambient-glow glow-one"></span>
+      <span class="ambient-glow glow-two"></span>
+      <span class="curve-field curve-top-left"></span>
+      <span class="curve-field curve-bottom-left"></span>
+      <span class="curve-field curve-right"></span>
+      <span class="grid-layer"></span>
+    </div>
+
+    <header class="site-header admin-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Admin CACS PUCPR">
+          <img src="../Assets/Logos/Logo.svg" alt="" />
+          <span><strong>ADMIN.</strong>CACS</span>
+        </a>
+
+        <nav class="main-nav is-admin-nav" aria-label="Administração do site">
+          <a href="loja.html">Ver loja</a>
+          <button class="nav-button" type="button" data-admin-logout>Sair</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="store-admin-page section-shell">
+      <section class="admin-login-panel" data-login-panel>
+        <p class="eyebrow">Acesso restrito</p>
+        <h1>Painel admin</h1>
+        <p>Entre com uma conta Google autorizada no Firebase para gerenciar áreas internas do site.</p>
+        <form class="admin-login-form" data-login-form>
+          <button class="button button-primary" type="submit" data-text="Entrar com Google">Entrar com Google</button>
+          <p class="form-message" data-login-message></p>
+        </form>
+      </section>
+
+      <section class="admin-products-panel" data-admin-panel hidden>
+        <div class="admin-panel-heading">
+          <div>
+            <p class="eyebrow">Loja</p>
+            <h1>Produtos cadastrados</h1>
+          </div>
+          <button class="button button-secondary" type="button" data-new-product data-text="Adicionar item">Adicionar item</button>
+        </div>
+
+        <div class="admin-section-tabs" aria-label="Seções administrativas">
+          <button class="store-filter is-active" type="button">Produtos</button>
+        </div>
+
+        <div class="admin-product-list" data-admin-products></div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" data-product-modal hidden>
+      <section class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Produto</p>
+            <h2 id="product-modal-title" data-product-modal-title>Novo item</h2>
+          </div>
+          <button class="modal-close" type="button" data-close-product-modal aria-label="Fechar">×</button>
+        </div>
+
+        <form class="product-form" data-product-form>
+          <input type="hidden" name="id" />
+          <label>
+            Nome
+            <input name="name" required />
+          </label>
+          <label>
+            Categoria
+            <input name="category" placeholder="Camisetas, Casacos, Time CTF..." required />
+          </label>
+          <label>
+            Preço
+            <input name="price" placeholder="R$ 59,90 ou Sob consulta" />
+          </label>
+          <label>
+            Status
+            <input name="status" placeholder="Disponível, Pré-venda, Em breve" />
+          </label>
+          <label class="form-wide">
+            Descrição
+            <textarea name="description" rows="4" placeholder="Detalhes do produto, retirada, tamanhos ou observações importantes."></textarea>
+          </label>
+          <label class="form-wide">
+            Imagens
+            <textarea name="images" rows="4" placeholder="../Assets/Logos/Logo.svg&#10;../Assets/Mascote/Mascote Casaco.svg&#10;https://..."></textarea>
+            <small>Coloque uma imagem por linha. A primeira imagem será a capa do produto.</small>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="featured" />
+            Destacar produto
+          </label>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit" data-text="Salvar">Salvar</button>
+            <button class="button button-secondary" type="button" data-cancel-edit data-text="Cancelar">Cancelar</button>
+          </div>
+          <p class="form-message" data-product-message></p>
+        </form>
+      </section>
+    </div>
+
+    <div class="crt-overlay" aria-hidden="true"></div>
+    <script type="module" src="../scripts/admin-loja.js?v=4"></script>
+  </body>
+</html>
