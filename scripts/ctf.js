@@ -16,10 +16,15 @@ const state = {
 
 const initialEventLimit = 3;
 const ctfMascots = {
-  easy: "/Assets/Mascote/Mascote%20CTF%20f%C3%A1cil.svg",
-  medium: "/Assets/Mascote/Mascote%20CTF%20m%C3%A9dio.svg",
-  hard: "/Assets/Mascote/Mascote%20CTF%20d%C3%ADficil.svg",
+  easy: "../Assets/Mascote/Mascote%20CTF%20f%C3%A1cil.svg",
+  medium: "../Assets/Mascote/Mascote%20CTF%20m%C3%A9dio.svg",
+  hard: "../Assets/Mascote/Mascote%20CTF%20d%C3%ADficil.svg",
 };
+const ctftimeEndpoint = "https://ctftime.org/api/v1/events/?limit=80";
+const eventEndpoints = [
+  ctftimeEndpoint,
+  "../data/ctftime-events.json",
+];
 
 function monthStart(date) {
   return new Date(date.getFullYear(), date.getMonth(), 1);
@@ -155,16 +160,33 @@ function syncEventsHeight() {
 
 async function fetchEvents(endpoint) {
   const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 9000);
+  const timeout = window.setTimeout(() => controller.abort(), 4000);
 
-  const response = await fetch(endpoint, { signal: controller.signal });
-  window.clearTimeout(timeout);
+  try {
+    const response = await fetch(endpoint, { signal: controller.signal });
 
-  if (!response.ok) {
-    throw new Error(`Resposta invalida: ${response.status}`);
+    if (!response.ok) {
+      throw new Error(`Resposta invalida: ${response.status}`);
+    }
+
+    return response.json();
+  } finally {
+    window.clearTimeout(timeout);
+  }
+}
+
+async function fetchFirstAvailableEvents() {
+  const errors = [];
+
+  for (const endpoint of eventEndpoints) {
+    try {
+      return await fetchEvents(endpoint);
+    } catch (error) {
+      errors.push(error);
+    }
   }
 
-  return response.json();
+  throw errors[errors.length - 1] || new Error("Nenhuma fonte de CTF disponivel.");
 }
 
 function renderLoadingEvents() {
@@ -322,10 +344,8 @@ async function loadEvents() {
   renderCalendar();
   renderLoadingEvents();
 
-  const endpoint = "/api/ctftime?limit=80";
-
   try {
-    const data = await fetchEvents(endpoint);
+    const data = await fetchFirstAvailableEvents();
     state.events = data
       .map(normalizeEvent)
       .filter((event) => event.start >= now && event.start <= finish)
