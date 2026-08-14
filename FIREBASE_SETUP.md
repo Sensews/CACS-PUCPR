@@ -62,6 +62,7 @@ Em **Authentication > Settings > Authorized domains**, confira os dominios permi
 O projeto usa estas colecoes:
 
 - `store_products`: produtos da loja
+- `blog_posts`: postagens publicadas e rascunhos do blog
 - `admins`: usuarios Google autorizados a administrar
 
 ## 4. Regras Do Firestore
@@ -87,6 +88,15 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    match /blog_posts/{postId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /blog_subscribers/{subscriberId} {
+      allow read, write: if false;
+    }
+
     match /admins/{adminId} {
       allow read: if signedIn() && request.auth.uid == adminId;
       allow write: if false;
@@ -95,7 +105,7 @@ service cloud.firestore {
 }
 ```
 
-Essas regras permitem que qualquer pessoa veja a loja, mas apenas admins gravem produtos.
+Essas regras permitem que qualquer pessoa veja a loja e as postagens publicadas. Apenas admins podem ver rascunhos e gravar produtos ou postagens. O mesmo conteudo esta pronto para uso em `firestore.rules`.
 
 ## 5. Liberar O Primeiro Admin
 
@@ -145,7 +155,62 @@ As imagens podem ser caminhos do proprio site, como:
 
 Ou URLs externas.
 
-## 7. Teste Local
+## 7. Estrutura Das Postagens
+
+Cada documento em `blog_posts` usa o titulo convertido em slug como ID.
+
+```txt
+title: string
+category: string
+summary: string
+content: string
+coverImage: string
+authorName: string
+published: boolean
+publishedAt: timestamp
+createdAt: timestamp
+updatedAt: timestamp
+updatedBy: string
+```
+
+A pagina principal consulta apenas documentos com `published == true`. Os rascunhos ficam disponiveis somente no painel admin.
+
+## 8. Inscricoes Por E-mail
+
+No plano Spark, o Firebase Hosting publica apenas os arquivos estaticos. O envio de e-mail usa um aplicativo da web do Google Apps Script executado pela conta do CACS, sem Cloud Functions, Secret Manager ou senha de app.
+
+- enviar uma confirmacao antes de ativar a inscricao
+- guardar os inscritos nas propriedades privadas do Apps Script
+- enviar um aviso quando o admin publica um post pela primeira vez
+- oferecer um link individual de descadastro
+
+O Apps Script envia pela conta que publicou o aplicativo. A senha de app do Gmail nao e usada. Revogue a senha que foi compartilhada anteriormente; nao gere outra para este projeto.
+
+1. Entre em [script.google.com](https://script.google.com) com `ca.ciberseguranca@gmail.com` e crie um projeto.
+2. Copie `apps-script/Code.gs` para o arquivo `Code.gs` do projeto.
+3. Em **Configuracoes do projeto**, habilite a exibicao do manifesto e copie `apps-script/appsscript.json` para `appsscript.json`.
+4. No editor, selecione a funcao `configure`, clique em **Executar** uma vez e autorize o acesso ao envio de e-mails e ao Firestore.
+5. Abra **Implantar > Nova implantacao > Aplicativo da web**.
+6. Escolha **Executar como: eu** e **Quem pode acessar: qualquer pessoa**.
+7. Implante e copie a URL terminada em `/exec`.
+8. Cole essa URL em `scripts/blog-service-config.js`.
+
+A URL `/exec` e publica e pode ficar no JavaScript. Ela nao concede acesso a senha ou caixa postal. O pedido administrativo inclui o token atual do Firebase, e o Apps Script confirma no Firestore se o UID pertence a colecao `admins` antes de enviar avisos.
+
+Ao alterar `Code.gs`, crie uma nova versao em **Implantar > Gerenciar implantacoes > Editar**. A conta Gmail gratuita tem uma cota diaria de destinatarios do Apps Script; este fluxo foi pensado para uma lista pequena do centro academico.
+
+## 9. Publicar No Firebase Hosting
+
+O `firebase.json` ja aponta o Hosting para este projeto e redireciona `/` para `pages/index.html`. Autentique a CLI e publique o site e as regras:
+
+```powershell
+npx firebase-tools@15.27.0 login
+npx firebase-tools@15.27.0 deploy --only hosting,firestore:rules
+```
+
+Depois do primeiro deploy, confirme que `DEFAULT_SITE_URL` em `apps-script/Code.gs` corresponde ao dominio publicado. Se alterar esse valor, execute `configure` novamente e atualize a implantacao do Apps Script.
+
+## 10. Teste Local
 
 Como os scripts usam imports de modulo, abra o projeto por um servidor local, nao diretamente pelo arquivo `file://`.
 

@@ -10,5 +10,6 @@ export const firebaseConfig = {
 
 export const firebaseCollections = {
   products: "store_products",
+  posts: "blog_posts",
   admins: "admins",
 };

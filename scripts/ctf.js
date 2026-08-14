@@ -20,11 +20,7 @@ const ctfMascots = {
   medium: "../Assets/Mascote/Mascote%20CTF%20m%C3%A9dio.svg",
   hard: "../Assets/Mascote/Mascote%20CTF%20d%C3%ADficil.svg",
 };
-const ctftimeEndpoint = "https://ctftime.org/api/v1/events/?limit=80";
-const eventEndpoints = [
-  ctftimeEndpoint,
-  "../data/ctftime-events.json",
-];
+const eventsEndpoint = "../data/ctftime-events.json";
 
 function monthStart(date) {
   return new Date(date.getFullYear(), date.getMonth(), 1);
@@ -175,23 +171,9 @@ async function fetchEvents(endpoint) {
   }
 }
 
-async function fetchFirstAvailableEvents() {
-  const errors = [];
-
-  for (const endpoint of eventEndpoints) {
-    try {
-      return await fetchEvents(endpoint);
-    } catch (error) {
-      errors.push(error);
-    }
-  }
-
-  throw errors[errors.length - 1] || new Error("Nenhuma fonte de CTF disponivel.");
-}
-
 function renderLoadingEvents() {
   eventsTitle.textContent = "Proximos CTFs";
-  eventsStatus.textContent = "Sincronizando agenda do CTFtime...";
+  eventsStatus.textContent = "Carregando agenda de CTFs...";
   eventList.innerHTML = Array.from({ length: 3 })
     .map(
       () => `
@@ -345,7 +327,7 @@ async function loadEvents() {
   renderLoadingEvents();
 
   try {
-    const data = await fetchFirstAvailableEvents();
+    const data = await fetchEvents(eventsEndpoint);
     state.events = data
       .map(normalizeEvent)
       .filter((event) => event.start >= now && event.start <= finish)
@@ -355,7 +337,7 @@ async function loadEvents() {
       state.visibleDate = new Date(state.events[0].start);
     }
   } catch (error) {
-    eventsStatus.textContent = "Nao foi possivel carregar o CTFtime agora. Tente novamente em alguns instantes.";
+    eventsStatus.textContent = "Nao foi possivel carregar a agenda local de CTFs.";
     state.events = [];
   }
 

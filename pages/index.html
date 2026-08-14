@@ -8,7 +8,7 @@
       content="Centro Acadêmico de Cibersegurança da PUCPR: comunidade, eventos, projetos e representação estudantil."
     />
     <title>CACS PUCPR | Centro Acadêmico de Cibersegurança</title>
-    <link rel="stylesheet" href="../styles/main.css?v=25" />
+    <link rel="stylesheet" href="../styles/main.css?v=29" />
   </head>
   <body>
     <div class="site-background" aria-hidden="true">
@@ -35,6 +35,7 @@
         </button>
 
         <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+          <a href="#blog">Blog</a>
           <a href="loja.html">Loja</a>
           <a href="matriz.html">Matriz</a>
           <a href="ctf.html">CTF</a>
@@ -56,13 +57,59 @@
           </p>
 
           <div class="hero-actions">
-            <a class="button button-primary" href="#contato" data-text="Fale com o CACS">Fale com o CACS</a>
-            <a class="button button-secondary" href="#contato" data-text="Entrar em contato">Entrar em contato</a>
+            <a class="button button-primary" href="mailto:contato@cacs-pucpr.dev" data-text="Fale com o CACS">Fale com o CACS</a>
           </div>
         </div>
       </section>
 
+      <section class="blog-section section-shell" id="blog" aria-labelledby="blog-title">
+        <div class="section-heading blog-heading">
+          <div>
+            <p class="eyebrow">Blog CACS</p>
+            <h2 id="blog-title">Últimas postagens</h2>
+          </div>
+          <p>Notícias, projetos, eventos e conteúdos da comunidade de Cibersegurança da PUCPR.</p>
+        </div>
+
+        <div class="blog-grid" data-blog-posts>
+          <p class="empty-state">Carregando postagens...</p>
+        </div>
+
+        <aside class="blog-subscribe" aria-labelledby="blog-subscribe-title">
+          <div>
+            <h3 id="blog-subscribe-title">Receba as próximas postagens</h3>
+            <p>Confirme seu e-mail uma vez e avisaremos quando houver uma nova publicação.</p>
+          </div>
+          <form class="blog-subscribe-form" data-blog-subscribe-form>
+            <label for="blog-subscribe-email">Seu e-mail</label>
+            <div class="blog-subscribe-fields">
+              <input id="blog-subscribe-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required />
+              <button class="button button-primary" type="submit" data-text="Quero receber">Quero receber</button>
+            </div>
+            <label class="blog-subscribe-trap" aria-hidden="true">
+              Site
+              <input name="website" type="text" tabindex="-1" autocomplete="off" />
+            </label>
+            <small>Você receberá um e-mail de confirmação e poderá cancelar a qualquer momento.</small>
+            <p class="form-message" data-blog-subscribe-message aria-live="polite"></p>
+          </form>
+        </aside>
+      </section>
+
     </main>
+
+    <div class="modal-backdrop" data-blog-modal hidden>
+      <article class="blog-modal" role="dialog" aria-modal="true" aria-labelledby="blog-modal-title">
+        <button class="modal-close" type="button" data-close-blog-modal aria-label="Fechar">×</button>
+        <img class="blog-modal-cover" data-blog-modal-cover src="" alt="" hidden />
+        <div class="blog-modal-content">
+          <p class="product-category" data-blog-modal-category></p>
+          <h2 id="blog-modal-title" data-blog-modal-title></h2>
+          <p class="blog-date" data-blog-modal-date></p>
+          <div class="blog-body" data-blog-modal-body></div>
+        </div>
+      </article>
+    </div>
 
     <footer class="site-footer" id="contato">
       <div class="footer-inner">
@@ -80,5 +127,6 @@
 
     <div class="crt-overlay" aria-hidden="true"></div>
     <script src="../scripts/main.js"></script>
+    <script type="module" src="../scripts/blog.js?v=4"></script>
   </body>
 </html>

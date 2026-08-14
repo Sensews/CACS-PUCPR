@@ -1,0 +1,25 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "apps-script/**",
+      "FIREBASE_SETUP.md",
+      "README.md",
+      "package*.json",
+      "skills-lock.json"
+    ],
+    "redirects": [
+      {
+        "source": "/",
+        "destination": "/pages/index.html",
+        "type": 302
+      }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

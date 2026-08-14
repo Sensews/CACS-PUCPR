@@ -1,2 +1,5 @@
 .cache/
 .env
+.agents
+.firebase/
+functions/node_modules/

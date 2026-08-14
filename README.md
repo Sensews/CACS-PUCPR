@@ -2,13 +2,14 @@
 
 Site do Centro Academico de Ciberseguranca da PUCPR.
 
-O projeto contem paginas institucionais, agenda de CTFs, matriz curricular e uma loja em formato de catalogo. A loja nao processa pagamento diretamente; ela serve para cadastrar e exibir produtos, com administracao protegida por login Google via Firebase.
+O projeto contem paginas institucionais, blog, agenda de CTFs, matriz curricular e uma loja em formato de catalogo. Produtos e postagens sao gerenciados por um painel protegido por login Google via Firebase.
 
 ## Tecnologias
 
 - HTML, CSS e JavaScript no frontend
 - Firebase Authentication para login admin com Google
 - Cloud Firestore para produtos da loja
+- Cloud Firestore para postagens e rascunhos do blog
 - API do CTFtime consumida pela pagina de CTF
 
 ## Estrutura
@@ -91,9 +92,17 @@ Cada imagem pode usar um caminho local, como:
 
 Ou uma URL externa.
 
+## Blog
+
+A pagina principal exibe ate seis postagens publicadas da colecao `blog_posts`. O conteudo completo abre em um modal, sem sair da home.
+
+No painel admin, a aba **Blog** permite criar, editar, publicar, despublicar e remover postagens. Documentos com `published: false` sao rascunhos e nao aparecem publicamente.
+
+A home tambem possui inscricao por e-mail com confirmacao e descadastro. No plano Spark, o envio acontece pelo Google Apps Script em `apps-script/`; nenhuma senha de e-mail e usada ou exposta ao navegador. Consulte [FIREBASE_SETUP.md](FIREBASE_SETUP.md) para publicar o servico.
+
 ## Admin
 
-O painel `pages/admin-loja.html` usa Firebase Authentication com Google.
+O painel `pages/admin-loja.html` usa Firebase Authentication com Google e administra tanto a loja quanto o blog.
 
 Para uma conta conseguir cadastrar, editar ou remover produtos, o UID dessa conta precisa existir como documento na colecao `admins`.
 
@@ -107,12 +116,18 @@ As regras recomendadas do Firestore estao em [FIREBASE_SETUP.md](FIREBASE_SETUP.
 
 ## CTF
 
-A pagina `pages/ctf.html` tenta consultar a API publica do CTFtime. Como o navegador pode bloquear essa chamada por CORS, ela tambem usa o cache local em `data/ctftime-events.json`.
+A pagina `pages/ctf.html` le o cache local em `data/ctftime-events.json`. A API do CTFtime nao permite chamadas diretas do navegador por CORS.
 
-Para atualizar a agenda sem backend, gere novamente esse JSON a partir de:
+Para atualizar a agenda pelo terminal, execute:
 
-```text
-https://ctftime.org/api/v1/events/?limit=80
+```powershell
+node scripts/update-ctftime.mjs
+```
+
+Em uma rede que exige proxy configurado nas variaveis de ambiente, use:
+
+```powershell
+$env:NODE_USE_ENV_PROXY='1'; node scripts/update-ctftime.mjs
 ```
 
 ## Verificacao
